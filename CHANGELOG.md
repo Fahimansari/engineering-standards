@@ -1,0 +1,329 @@
+# Changelog
+
+All notable changes to the engineering standards will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+## [Unreleased]
+
+### Added
+
+### Changed
+
+### Fixed
+
+### Removed
+
+## [1.7.0] - 2025-01-23
+
+### Added
+- **API Design Patterns** (`architecture/api/` - 18 new notes):
+  - `rest-url-structure.md` - RESTful URL naming conventions
+  - `http-method-mapping.md` - HTTP method to operation mapping
+  - `api-versioning.md` - API version management strategies
+  - `response-envelope.md` - Standard API response wrapper pattern
+  - `error-response-format.md` - Consistent error response structure
+  - `validation-error-pattern.md` - Field-level validation error format
+  - `pagination-pattern.md` - Cursor and offset pagination approaches
+  - `pagination-utilities.md` - Reusable pagination helper functions
+  - `field-selection.md` - Sparse fieldsets for API responses
+  - `field-selection-utilities.md` - Field selection helper functions
+  - `request-validation-pattern.md` - Input validation with Zod schemas
+  - `format-entity-pattern.md` - Entity formatting for API responses
+  - `public-fields-constant.md` - Defining public vs private fields
+  - `authentication-middleware.md` - API authentication patterns
+  - `permission-scopes.md` - Role-based permission management
+  - `nextjs-route-organization.md` - Next.js App Router API structure
+  - `response-helper-functions.md` - Standardized response builders
+  - `async-auto-workflow.md` - async.auto DAG-based workflow patterns
+- **API Documentation Patterns** (`architecture/api-documentation/` - 5 new notes):
+  - `documentation-structure.md` - API documentation organization
+  - `endpoint-doc-template.md` - Standard endpoint documentation format
+  - `cross-cutting-concerns.md` - Documenting shared API behaviors
+  - `curl-examples-pattern.md` - Executable curl example conventions
+  - `llm-access-endpoints.md` - Designing APIs for LLM consumption
+- **Architecture Patterns** (3 new notes):
+  - `code-folding-regions.md` - Code organization with editor regions
+  - `mdx-library-choice.md` - MDX library selection guidance
+  - `nextjs-generate-metadata.md` - Next.js metadata generation patterns
+- **Functional Patterns** (`architecture/functional/` - 1 new note):
+  - `async-auto-workflow.md` - async.auto DAG-based workflow patterns
+
+### Changed
+- Updated `jsdoc-disable-tscheck.md` with async.auto reference
+- Updated documentation principles with cross-references
+
+### Removed
+- `storybook/documentation/file-header-pattern.md` (consolidated)
+
+## [1.6.0] - 2025-12-13
+
+### Added
+- **Documentation Principle** (`principles/documentation/` - 1 new note):
+  - `document-density.md` - Balance specificity in docs: WHAT/WHERE over HOW for standard LLM tools
+
+### Changed
+- **Documentation Cross-References**:
+  - Updated `brevity.md` with link to document-density principle
+  - Updated `llm-benefits.md` with link to document-density principle
+
+## [1.5.0] - 2025-12-05
+
+### Added
+- **JSDoc Type Patterns** (`architecture/jsdoc/types/` - 5 new notes):
+  - `jsdoc-function-level-types.md` - Types at function boundaries only, no inline casts
+  - `jsdoc-module-augmentation.md` - Override library types with `.d.ts` files
+  - `jsdoc-wrapper-functions.md` - Typed wrappers for generic library functions
+  - `jsdoc-server-action-results.md` - Success/error discriminated unions pattern
+- **JSDoc Type Checking** (`architecture/jsdoc/typecheck/` - 3 new notes):
+  - `jsdoc-typecheck-tools.md` - VS Code vs CLI type checking, `.vscode/settings.json` config
+  - `jsdoc-disable-tscheck.md` - When to disable `@ts-check` (SDK mismatches, async.auto)
+  - `jsdoc-gradual-typecheck.md` - Updated with `jsx`, `resolveJsonModule` options
+- **JSDoc Framework Patterns** (`architecture/jsdoc/frameworks/` - 1 new note):
+  - `jsdoc-nextjs-page.md` - Next.js App Router page component typing
+
+### Changed
+- **JSDoc Documentation Reorganization**:
+  - Moved all 19 JSDoc notes from `naming/jsdoc/` to `architecture/jsdoc/`
+  - Organized into 4 subfolders by concern:
+    - `syntax/` (6 files) - JSDoc syntax reference
+    - `types/` (8 files) - Type patterns and organization
+    - `typecheck/` (3 files) - TypeScript type checking config
+    - `frameworks/` (2 files) - React/Next.js specific patterns
+  - Updated all cross-references to new paths
+- **Enhanced Existing Notes**:
+  - `jsdoc-discriminated-unions.md` - Added success/error pattern with `undefined` trick for proper type narrowing
+  - `jsdoc-gradual-typecheck.md` - Added `jsx: "react-jsx"`, `resolveJsonModule: true`, updated include paths
+
+## [1.4.0] - 2025-12-05
+
+### Added
+- **AI Tool Patterns** (`architecture/ai/` - 7 new notes):
+  - `ai-tool-definition-pattern.md` - Generator function pattern with Zod schemas
+  - `ai-tool-date-validation.md` - Zod datetime validation with offset
+  - `ai-tool-error-handling.md` - Centralized Sentry error handling utility
+  - `ai-tool-file-organization.md` - One tool per file, co-located tests
+  - `ai-tool-input-pattern.md` - Input parameter handling for error context
+  - `ai-tool-server-only.md` - Server-only enforcement with "server-only" import
+  - `ai-tool-service-abstraction.md` - Service layer abstraction over direct API calls
+  - `ai-tool-testing.md` - Testing patterns with mocked dependencies
+- **JSDoc Patterns** (`naming/jsdoc/` - 4 new notes):
+  - `jsdoc-api-type-prefixes.md` - SVC prefix for external API types
+  - `jsdoc-discriminated-unions.md` - Union types with literal string discriminators
+  - `jsdoc-gradual-typecheck.md` - @ts-check adoption with jsconfig.json
+  - `jsdoc-shadcn-component-props.md` - Inline types for shadcn/ui components
+
+### Changed
+- **Documentation Brevity Improvements**:
+  - Condensed `ai-tool-definition-pattern.md` (205 → 65 lines)
+  - Condensed `test-runner-filtering.md` (234 → 57 lines)
+  - Condensed `testing-pattern-matching.md` for better scannability
+- **MECE Compliance**:
+  - Merged `jsdoc-inline-vs-named-typedef.md` into `jsdoc-inline-vs-typedef.md`
+  - Merged `jsdoc-local-vs-shared-types.md` into `jsdoc-centralized-types.md`
+  - Updated `jsdoc-centralized-types.md` with anti-patterns section
+
+### Removed
+- `jsdoc-inline-vs-named-typedef.md` (duplicate - merged into jsdoc-inline-vs-typedef.md)
+- `jsdoc-local-vs-shared-types.md` (duplicate - merged into jsdoc-centralized-types.md)
+
+## [1.3.0] - 2025-11-19
+
+### Added
+- **Storybook Documentation Subfolders** - Organized 21 storybook files into 5 logical subdirectories:
+  - `argtypes/` (3 files) - ArgTypes configuration notes
+  - `decorators/` (3 files) - Decorator pattern notes
+  - `mocking/` (3 files) - Mocking patterns for actions, data, and user types
+  - `organization/` (5 files) - Story file organization and naming conventions
+  - `play-functions/` (5 files) - Play function patterns and techniques
+- **Improved Documentation Brevity**:
+  - Enhanced `principles/documentation/brevity.md` with clearer examples
+  - Added distinction between removing filler words vs preserving structure
+  - Examples showing how bullets/whitespace aid scanning
+
+### Changed
+- **Storybook Documentation Reorganization**:
+  - Restructured 21 files into emergent subfolder organization
+  - Condensed verbose files: Removed 6 duplicate files (~700 lines → ~400 lines)
+  - Updated all cross-references to use repo-root relative paths
+  - Improved atomic note structure (60-100 lines vs 130-191 lines)
+  - Better discoverability through logical grouping
+
+### Removed
+- **Verbose Duplicate Files**:
+  - Removed `play-functions.md` (130 lines → kept `basics.md` at 75 lines)
+  - Removed `play-functions-assertions.md` (191 lines → kept `assertions.md` at 101 lines)
+  - Removed `play-functions-auto-open-pattern.md` (116 lines → kept `auto-open.md` at 62 lines)
+  - Removed `play-functions-portaled-components.md` (166 lines → kept `portaled-components.md` at 69 lines)
+  - Removed `play-functions-waiting-strategies.md` (189 lines → kept `waiting.md` at 78 lines)
+  - Removed `play-functions-when-to-use.md` (71 lines → merged into `basics.md`)
+
+## [1.2.0] - 2025-11-19
+
+### Added
+- **Storybook Standards Directory** (`storybook/` - 18 atomic notes with emergent subfolder structure):
+  - Created dedicated `storybook/` directory (separate from `testing/`)
+  - **Core Story Files** (7 notes):
+    - `meta-structure.md` - Standard meta object format and conventions
+    - `story-naming.md` - User journey naming patterns (AfterAction, BeforeState, etc.)
+    - Split into atomic notes:
+      - `argtypes-basics.md` - Coverage requirements and structure
+      - `argtypes-control-types.md` - Complete control type reference
+      - `argtypes-examples.md` - Real component examples
+      - `decorator-patterns.md` - Common decorator patterns
+      - `decorator-placement.md` - Where to put decorators
+      - `decorator-anti-patterns.md` - Common mistakes to avoid
+    - `storybook-interactions.md` - Detailed interaction patterns (moved from testing/)
+    - `storybook-mock-data.md` - Centralized mocks and action proxies (moved from testing/)
+    - `storybook-user-journey-pattern.md` - Complete user journey methodology (moved from testing/)
+  - **documentation/** subfolder (5 notes):
+    - `documentation.md` - Multi-layer documentation strategy overview
+    - `file-header-pattern.md` - JSDoc headers for story files
+    - `custom-description-banner.md` - Custom `parameters.description` pattern for in-canvas story context
+    - `mdx-component-docs.md` - Component-level documentation with MDX (replaces autodocs)
+    - `auto-extract-description-from-jsdoc.md` - Future enhancement exploration
+  - **play-functions/** subfolder (6 notes):
+    - `play-functions.md` - Overview and basic structure
+    - `play-functions-when-to-use.md` - Decision guidelines for interactive vs data display components
+    - `play-functions-auto-open-pattern.md` - Auto-opening collapsed UI for visual review
+    - `play-functions-portaled-components.md` - Handling components that render outside canvas
+    - `play-functions-waiting-strategies.md` - Async waiting patterns for animations and transitions
+    - `play-functions-assertions.md` - Testing and query patterns
+  - `index.md` - Complete Storybook standards overview with subfolder navigation
+- **Emergent Subfolder Pattern Documentation**:
+  - Updated `principles/atomic-knowledge-base.md` with "When to Create Subfolders" guidance
+  - Documents emergent structure principle: let subfolders emerge from atomization, not dictate it
+  - Examples: `storybook/play-functions/` and `storybook/documentation/` emerged after splitting large notes
+
+### Changed
+- **Storybook Standards Atomization**:
+  - Split `documentation.md` (298 lines) → 5 focused notes (documentation/ subfolder)
+  - Split `play-functions.md` (329 lines) → 6 focused pattern notes (play-functions/ subfolder)
+  - Atomized large notes following MECE principle (mutually exclusive, collectively exhaustive)
+  - Updated all cross-references across 18 notes to reflect new subfolder structure
+  - Simplified `index.md` to pure navigation with subfolder links
+  - Total Storybook notes: 3 → 18 atomic notes (with emergent subfolder organization)
+- **Storybook Pattern Clarifications**:
+  - Standardized patterns from txn.fobrix.com codebase analysis
+  - Resolved conflicts: title casing (match folder structure), meta export style, argTypes coverage
+  - **Clarified**: We do NOT use Storybook's autodocs feature
+  - Story object convention: **parameters before args**
+  - Documented custom `parameters.description` banner pattern (not standard Storybook)
+  - Documented MDX for component-level docs (replaces autodocs)
+  - Removed all `parameters.docs.description.*` references (autodocs not used)
+- **Testing Directory Updates**:
+  - Updated `testing/index.md` to reference new `storybook/` directory
+  - Moved 3 Storybook-specific notes from `testing/` to `storybook/`
+
+## [1.1.0] - 2025-11-18
+
+### Added
+- **Testing Documentation Expansion (12 new notes)**:
+  - `testing/` - Expanded from 10 to 22 notes with comprehensive three-layer testing strategy
+  - **Jest Unit Testing (6 new notes)**:
+    - `jest-mocking-patterns.md` - Module vs function mocking patterns
+    - `semantic-mocking.md` - Implementation-based mocking (mock by URL, not call order)
+    - `mock-cleanup.md` - jest.clearAllMocks() pattern for test independence
+    - `test-utilities.md` - Reusable validators and helpers (validateTransaction, validateMetadata)
+    - `parametric-testing.md` - test.each() pattern for multiple test cases
+    - `fixture-loading.md` - beforeAll pattern for expensive fixture loading
+  - **Storybook Component Testing (3 new notes)**:
+    - `storybook-user-journey-pattern.md` - Stories represent real user scenarios
+    - `storybook-interactions.md` - Play functions with automated interactions and assertions
+    - `storybook-mock-data.md` - Centralized mock data and Proxy-based action mocking
+  - **Playwright E2E Testing (3 new notes)**:
+    - `playwright-e2e-structure.md` - E2E test organization and configuration
+    - `playwright-auth-pattern.md` - Reusable authentication setup pattern
+    - `playwright-helpers.md` - Feature-based helper functions for test reusability
+
+### Changed
+- **Testing Strategy Reorganization**:
+  - `testing/index.md` - Reorganized into three distinct testing layers (Jest/Storybook/Playwright)
+  - `testing-react-components.md` - Updated to reflect actual practice: Storybook for components (not React Testing Library)
+  - `mock-external-dependencies.md` - Added Next.js (redirect, notFound, cookies) and Sequelize DB mocking patterns
+  - `setup-teardown.md` - Added jest.clearAllMocks() pattern used in actual projects
+- **Testing Philosophy Documentation**:
+  - Documents actual testing patterns from elevate-ai and txn.fobrix.com projects
+  - Three-layer testing strategy: Unit (Jest), Component (Storybook), E2E (Playwright)
+  - Semantic mocking over order-dependent mocks
+  - User journey pattern for Storybook stories
+  - Reusable test utilities and fixture loading patterns
+
+## [1.0.0] - 2025-11-18
+
+### Added
+- **Database Patterns (11 new notes)**:
+  - `architecture/database/` - Complete Sequelize ORM pattern guide
+  - `sequelize-initialization.md` - Singleton instance pattern with environment config
+  - `model-definition-pattern.md` - Factory function pattern for models
+  - `database-initialization.md` - Model registry and database setup
+  - `model-file-naming.md` - PascalCase.model.js convention
+  - `table-naming.md` - Lowercase plural table naming
+  - `column-naming.md` - snake_case column naming with timestamp exceptions
+  - `primary-key-strategies.md` - STRING(12), UUID, or auto-increment patterns
+  - `timestamp-columns.md` - Manual created_at/updated_at with timestamps:false
+  - `jsonb-columns.md` - JSONB usage with comprehensive JSDoc schemas
+  - `foreign-key-pattern.md` - Manual FK definitions without associations
+  - `custom-model-methods.md` - Adding static methods to models
+  - Architecture note count: 9 → 20 notes
+  - Total note count: 36 → 47 notes
+- **JavaScript-First Philosophy**:
+  - `principles/javascript-with-jsdoc.md` - New principle documenting JavaScript with JSDoc approach
+  - `naming/jsdoc-types.md` - JSDoc type patterns and documentation guide
+  - Small team philosophy: minimize complexity, fewer build steps, simpler tooling
+- **Functional Programming Philosophy**:
+  - `principles/functional-programming.md` - Comprehensive guide on functional vs OOP approach
+  - `architecture/module-organization.md` - Organizing code in functional modules
+  - Focus on pure functions, immutability, composition over classes
+  - Classes only for React Error Boundaries and very specific objects (Date, etc.)
+- **Atomic Knowledge Base Structure**:
+  - `principles/atomic-knowledge-base.md` - Core principles documentation
+  - 11 naming convention notes in `naming/`
+  - 9 testing practice notes in `testing/`
+  - 9 architecture pattern notes in `architecture/`
+  - 7 git workflow notes in `git-workflow/`
+  - Index files for each topic directory
+- **Improved Discovery**:
+  - Topic-based directories with clear organization
+  - Cross-referenced notes with "Related Notes" sections
+  - Searchable by topic, keyword, or file pattern
+- **LLM Optimization**:
+  - Updated CLAUDE.md with atomic knowledge base usage patterns
+  - Updated README.md with quick start guides for humans and LLMs
+  - Each note self-contained and independently useful
+
+### Changed
+- Variable naming convention documented as snake_case
+  - `naming/variables-snake-case.md` - Comprehensive variable naming guide
+  - **Exception**: React hook returns use camelCase (e.g., `const [isEditing, setIsEditing] = useState()`)
+  - **Exception**: All variables returned from React hooks use camelCase (e.g., `const { data, error, isLoading } = useQuery()`)
+  - Regular variables (derived values, event handler variables, service layer) use snake_case
+  - Functions remain camelCase, components remain PascalCase
+  - React props remain camelCase (React convention)
+  - Constants remain SCREAMING_SNAKE_CASE
+  - Files exporting modules: camelCase.js
+  - Files exporting components: PascalCase.jsx
+- Restructured repository as atomic knowledge base
+  - Replaced long-form standards documents with 47 focused atomic notes
+  - Organized into topic directories: naming/, testing/, architecture/, git-workflow/, principles/
+  - Each note addresses single concept (20-50 lines typical)
+  - Added index.md files for topic navigation
+  - Optimized for LLM consumption and cost efficiency
+- Refactored to Functional Programming patterns:
+  - Updated `architecture/service-layer-pattern.md` - Now uses exported functions instead of objects
+  - Updated `naming/jsdoc-types.md` - Replaced class examples with module patterns
+  - Updated `architecture/error-boundaries.md` - Noted as exception requiring classes
+  - Updated `architecture/arrow-vs-declaration.md` - Removed class example, added functional guidance
+
+### Removed
+- **TypeScript References**: Removed all TypeScript-specific content
+  - Deleted `naming/types-pascalcase.md` (TypeScript-specific)
+  - Removed `.tsx` and `.ts` file extension references
+  - Updated all examples to use plain JavaScript
+  - Refocused `enums-pattern.md` on JavaScript objects instead of TypeScript enums
+- **Comprehensive Standards Documents**:
+  - `standards/code-style.md` (replaced by 11 atomic notes in naming/)
+  - `standards/testing-practices.md` (replaced by 9 atomic notes in testing/)
+  - `standards/architecture-patterns.md` (replaced by 9 atomic notes in architecture/)
+  - `standards/development-workflows.md` (replaced by 7 atomic notes in git-workflow/)
+  - `standards/` directory itself
